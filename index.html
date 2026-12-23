@@ -24,9 +24,16 @@ section{scroll-margin-top:72px}
 .shot{overflow:hidden;border-radius:14px}.shot img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}.shot:hover img{transform:scale(1.05)}.head{transition:color .25s}.head:hover span+span{text-decoration:underline;text-underline-offset:5px}
 .tile{transition:background-color .3s}.tile:hover{background-color:#1c2536!important;color:#fff!important}.tile:hover span{color:#fff!important}
 .run{animation:run 60s linear infinite}
+.cov,.xp{transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .6s,filter .9s,visibility .9s,height .9s cubic-bezier(.2,.8,.2,1),background-color .6s,color .6s}
+.cov[data-s="0"] img{animation:drift 9s ease-out both}
+@keyframes drift{from{transform:scale(1.09)}to{transform:none}}
+.st{visibility:hidden}.st>*{opacity:0;transform:translateY(22px);transition:opacity .2s,transform .2s}
+.st[data-s="0"]{visibility:visible}.st[data-s="0"]>*{opacity:1;transform:none;transition:opacity .6s .2s,transform .8s cubic-bezier(.2,.8,.2,1) .2s}
+.st[data-s="0"]>*:nth-child(2){transition-delay:.28s}.st[data-s="0"]>*:nth-child(3){transition-delay:.36s}.st[data-s="0"]>*:nth-child(4){transition-delay:.44s}
+.xp:hover{text-decoration:none}.xp[data-s="0"]:hover{color:#05070c}.xt{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
 @keyframes run{to{transform:translateX(-50%)}}
 @media (max-width:860px){.nav{display:none!important}.bg{width:100%!important;opacity:.38;-webkit-mask-image:none!important;mask-image:none!important}.guests{grid-template-columns:repeat(2,minmax(0,1fr))!important}.row{flex-direction:column!important}.row>figure{flex:none!important}.tiles{grid-template-columns:minmax(0,1fr)!important}.tiles strong{font-size:34px!important}.thumbs{grid-template-columns:repeat(3,minmax(0,1fr))!important}.herobox{min-height:650px!important}.herobox>img{left:0!important;top:0!important;width:100%!important;height:400px!important;object-position:51% 50%!important;-webkit-mask-image:linear-gradient(#000 65%,transparent);mask-image:linear-gradient(#000 65%,transparent)}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.run{animation:none}.btn,.soc,.offer,.thumb,.guest img,.shot img,.head,.tile{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.run,.cov[data-s="0"] img{animation:none}.cov,.xp,.st>*,.st[data-s="0"]>*{transition:none}.btn,.soc,.offer,.thumb,.guest img,.shot img,.head,.tile{transition:none}}
 </style>
 <!-- DESIGN-STYLE END -->
 </head>
@@ -110,19 +117,38 @@ section{scroll-margin-top:72px}
 <div style="max-width: 1296px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px">
 <div data-in style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 48px">
 <h2 style="margin: 0; font-size: clamp(38px, 5vw, 70px); line-height: 1.04; font-weight: 800; letter-spacing: -0.03em">What the market<br>is reading</h2>
-<p style="margin: 0; max-width: 420px; color: #b3bdcc">Our newest posts, published in Bahasa Indonesia. Pick a cover to read the story.<br><span style="color: #5cc0ee; font-weight: 600">Last updated {{ updated }}</span></p>
+<p style="margin: 0; max-width: 420px; color: #b3bdcc">Our newest posts from Instagram and X, published in Bahasa Indonesia. Pick a cover to read the story.<br><span style="color: #5cc0ee; font-weight: 600">Last updated {{ updated }}</span></p>
 </div>
-<div lang="id" style="display: flex; flex-wrap: wrap; gap: 40px 64px">
-<div data-cover style="flex: 1 1 320px; max-width: 460px"><img src="{{ cur.img }}" alt="{{ cur.alt }}" style="display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 14px"></div>
-<div style="flex: 2 1 460px; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 36px">
-<div data-story aria-live="polite" style="display: flex; flex-direction: column; align-items: flex-start; gap: 18px; min-height: 350px">
-<p style="margin: 0; font-size: 16px; color: #5cc0ee; font-weight: 600">{{ cur.tag }}, {{ cur.date }}</p>
-<h3 style="margin: 0; font-size: clamp(27px, 2.8vw, 40px); line-height: 1.12; font-weight: 800; letter-spacing: -0.02em; text-wrap: balance">{{ cur.title }}</h3>
-<p style="margin: 0; max-width: 640px; color: #dbe2ec">{{ cur.text }}</p>
-<p style="margin: 0; font-size: 16px; color: #b3bdcc">Sumber: <a href="{{ cur.src }}" target="_blank" rel="noopener">{{ cur.srcName }}</a></p>
+<div data-feed style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 56px">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 46px"><h3 style="margin: 0; display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"></rect><circle cx="12" cy="12" r="4.4"></circle><circle cx="17.4" cy="6.6" r=".7" fill="currentColor"></circle></svg>Instagram</h3>
+<button type="button" class="btn" onClick="{{ togglePlay }}" aria-label="{{ playLabel }}" style="width: 46px; height: 46px; border: 0; border-radius: 10px; background: #1c2536; color: #fff; cursor: pointer; display: grid; place-items: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="{{ playIcon }}"></path></svg></button></div>
+<div lang="id" style="display: flex; flex-wrap: wrap; gap: 32px 28px">
+<div style="flex: 1 1 300px; max-width: 400px">
+<div data-cover style="position: relative; width: 84%; aspect-ratio: 3 / 4">
+<sc-for list="{{ news }}" as="n" hint-placeholder-count="6"><div class="cov" data-s="{{ n.s }}" style="position: absolute; inset: 0; overflow: hidden; border-radius: 14px; background: #0e1420; transform-origin: 100% 50%; transform: {{ n.tf }}; opacity: {{ n.co }}; visibility: {{ n.cv }}; filter: {{ n.fl }}; z-index: {{ n.z }}"><img src="{{ n.img }}" alt="{{ n.alt }}" style="display: block; width: 100%; height: 100%; object-fit: cover"></div></sc-for>
 </div>
-<div class="thumbs" role="group" aria-label="Pilih berita" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px">
-<sc-for list="{{ news }}" as="n" hint-placeholder-count="6"><button type="button" class="thumb" onClick="{{ n.pick }}" aria-label="{{ n.title }}" aria-pressed="{{ n.on }}" style="padding: 0 0 8px; border: 0; background: linear-gradient({{ n.bar }}, {{ n.bar }}) bottom / 100% 4px no-repeat; cursor: pointer; opacity: {{ n.op }}"><img src="{{ n.img }}" alt="" style="display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 8px"></button></sc-for>
+</div>
+<div data-story style="flex: 1.2 1 320px; min-width: 0; display: grid">
+<sc-for list="{{ news }}" as="n" hint-placeholder-count="6"><article class="st" data-s="{{ n.s }}" style="grid-area: 1 / 1; display: flex; flex-direction: column; align-items: flex-start; gap: 16px">
+<p style="margin: 0; font-size: 16px; color: #5cc0ee; font-weight: 600">{{ n.tag }}, {{ n.date }}</p>
+<h4 style="margin: 0; font-size: clamp(25px, 2.2vw, 31px); line-height: 1.14; font-weight: 800; letter-spacing: -0.02em; text-wrap: balance">{{ n.title }}</h4>
+<p style="margin: 0; font-size: 17px; color: #dbe2ec">{{ n.text }}</p>
+<p style="margin: 0; font-size: 16px; color: #b3bdcc">Sumber: <a href="{{ n.src }}" target="_blank" rel="noopener">{{ n.srcName }}</a></p>
+</article></sc-for>
+</div>
+</div>
+<div class="thumbs" lang="id" role="group" aria-label="Pilih berita" style="margin-top: auto; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{ news }}" as="n" hint-placeholder-count="6"><button type="button" class="thumb" onClick="{{ n.pick }}" aria-label="{{ n.title }}" aria-pressed="{{ n.on }}" style="padding: 0 0 10px; border: 0; background: linear-gradient(#0a8fcd, #0a8fcd) 0 100% / {{ n.bar }} 4px no-repeat; cursor: pointer; opacity: {{ n.op }}"><img src="{{ n.img }}" alt="" style="display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 8px"></button></sc-for>
+</div>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 46px"><h3 style="margin: 0; display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"></path></svg><span>Latest on X</span></h3><a href="https://x.com/bullandbear_id?s=21" target="_blank" rel="noopener" style="font-size: 16px; padding: 10px 0">@bullandbear_id</a></div>
+<div lang="id" data-x style="position: relative; flex: 1 1 auto; min-height: 660px; overflow: hidden; border-radius: 14px">
+<sc-for list="{{ xposts }}" as="x" hint-placeholder-count="5"><a class="xp" data-s="{{ x.s }}" href="{{ x.url }}" target="_blank" rel="noopener" style="position: absolute; left: 0; right: 0; top: 0; height: {{ x.h }}; box-sizing: border-box; padding: 22px 24px; border-radius: 14px; background: {{ x.bg }}; color: {{ x.fg }}; text-decoration: none; display: flex; flex-direction: column; gap: 10px; transform: {{ x.tf }}; opacity: {{ x.op }}; visibility: {{ x.vis }}">
+<span style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px"><strong style="font-size: 22px; line-height: 1.2; font-weight: 800; letter-spacing: -0.02em">{{ x.topic }}</strong><span style="flex: none; font-size: 15px">{{ x.time }}</span></span>
+<span class="xt" style="flex: none; font-size: 16px; line-height: 1.45; -webkit-line-clamp: {{ x.lines }}">{{ x.text }}</span>
+</a></sc-for>
 </div>
 </div>
 </div>
@@ -355,6 +381,15 @@ const LIVE = {
  ]
 };
 /* LIVE-DATA END */
+/* X-DATA START */
+const XPOSTS = [
+ {"id": "2135797242695209326", "topic": "The Fed", "time": "24 Des, 00.58", "text": "Indeks harga PCE inti AS naik 0,2% MoM pada November (3,4% YoY), mendorong peluang kenaikan suku bunga The Fed sebesar 25 bps pada Januari melonjak ke 87% di Kalshi (naik dari 82,7% sehari sebelumnya)."},
+ {"id": "2135796661872103450", "topic": "$WLFI", "time": "24 Des, 00.56", "text": "Aryam Investment 1, entitas investasi yang didukung keluarga kerajaan UEA, keluar dari World Liberty Financial dengan menghibahkan 49% sahamnya ke charitable trust AS yang diawasi mantan Senator Demokrat Tom Harkin."},
+ {"id": "2135794904811073560", "topic": "$SHEL", "time": "24 Des, 00.49", "text": "Shell mengamankan lisensi eksplorasi dan produksi gas alam baru seluas 2.500 km² di lepas pantai timur Plataforma Deltana, Venezuela, tiga pekan setelah BP memperoleh blok barat di kawasan yang berdekatan dengan Trinidad dan Tobago."},
+ {"id": "2135793018347413638", "topic": "$NVDA", "time": "24 Des, 00.41", "text": "Temuan chip Nvidia (Jetson Orin dan Jetson Thor) pada drone Iran yang jatuh menambah tekanan regulasi dan kontrol ekspor, namun analis menilai dampaknya terbatas pada fundamental keuangan jangka pendek karena edge computing hanya sekitar 7% pendapatan."},
+ {"id": "2135758253732896793", "topic": "$BTC", "time": "23 Des, 22.23", "text": "Casa, penyedia self-custody Bitcoin, memperingatkan pelanggan atas potensi serangan phishing setelah akses tidak sah pada sistem langganan (13 Desember) mengekspos email, tier langganan, tanggal pembuatan/kedaluwarsa akun, serta sebagian nama pengguna."}
+];
+/* X-DATA END */
 const NEWS = LIVE.news;
 const TICKER = LIVE.news.map((n) => n.title);
 const GUESTS = [['Arafah Rianti', '289475a9f4a45e3a320af1b77136c356'], ['Prita Ghozi', 'dd7688a8e3ee91d5d8e8274d1ab6a2a3'], ['Coki Pardede', '3e859e1ca446a0b1b0e0f6d4eaee4af3'], ['Pandji Pragiwaksono', '51118d980f7c13dec40306f8c535c8bf'], ['Theo Derrick', '14028f4e480bdd61eb092b45902a2c23'], ['Bernadus Wijaya', 'b5bb1c261e3d83d2dfac45c3c827ae9d'], ['Tina Dwi Jayanti', 'c216aed491a866e2d4c45d38647278b0'], ['Indy Barends', '44b9e32e8e8618a93c9c7c94d30745d7'], ['Billy Suryajaya', '3e84fbd67fab85d7c41826013b93b819'], ['Mamang Osa', '275a9d4d932ad9f392046c260530cc46']].map((g) => ({ name: g[0], img: B + g[1] }));
@@ -370,11 +405,12 @@ const TOTAL = LAST[1] + LAST[2] + LAST[3];
 class Component extends DCLogic {
 constructor(props) {
 super(props);
-this.state = { sel: 0, run: true, copied: false };
+this.state = { sel: 0, xi: 0, play: true, run: true, copied: false };
 this.rootEl = null; this.chartEl = null;
 this.root = (el) => { this.rootEl = el; };
 this.chart = (el) => { this.chartEl = el; };
 this.toggleRun = () => this.setState((s) => ({ run: !s.run }));
+this.togglePlay = () => this.setState((s) => ({ play: !s.play }));
 this.copy = () => {
 const done = () => { this.setState({ copied: true }); clearTimeout(this.ct); this.ct = setTimeout(() => this.setState({ copied: false }), 2200); };
 try { navigator.clipboard.writeText('bryanoskar@bullandbearofficial.com').then(done, () => { location.href = 'mailto:bryanoskar@bullandbearofficial.com'; }); } catch (e) { location.href = 'mailto:bryanoskar@bullandbearofficial.com'; }
@@ -406,18 +442,24 @@ document.addEventListener('scroll', this.onScroll, { capture: true, passive: tru
 window.addEventListener('resize', this.onResize);
 this.onMove = (e) => { this.mx = window.innerWidth > 860 ? e.clientX / window.innerWidth - 0.5 : 0; this.onScroll(); };
 this.rootEl.addEventListener('pointermove', this.onMove);
+this.feed = this.rootEl.querySelector('[data-feed]'); this.st = 0; this.xt = 0;
+this.fio = new IntersectionObserver((es) => { this.feedOn = es[es.length - 1].isIntersecting; }, { threshold: 0.15 });
+this.fio.observe(this.feed);
+let last = performance.now();
+this.tick = setInterval(() => {
+const now = performance.now(), dt = Math.min(200, now - last); last = now;
+if (!this.feedOn || !this.state.play || this.mq.matches || document.hidden || this.feed.matches(':hover') || this.feed.querySelector(':focus-visible')) return;
+this.st += dt; this.xt += dt;
+if (this.st >= 7000) { this.st = 0; this.setState((s) => ({ sel: (s.sel + 1) % NEWS.length })); }
+if (this.xt >= 4200) { this.xt = 0; this.setState((s) => ({ xi: (s.xi + 1) % XPOSTS.length })); }
+this.feed.style.setProperty('--p', (this.st / 70).toFixed(1) + '%');
+}, 80);
 this.draw(0); this.scroll();
 }
 componentWillUnmount() {
 cancelAnimationFrame(this.raf); cancelAnimationFrame(this.sr); clearTimeout(this.ct);
-if (this.io) this.io.disconnect(); if (this.cio) this.cio.disconnect(); if (this.mq) this.mq.removeEventListener('change', this.onMq);
+clearInterval(this.tick); if (this.fio) this.fio.disconnect(); if (this.io) this.io.disconnect(); if (this.cio) this.cio.disconnect(); if (this.mq) this.mq.removeEventListener('change', this.onMq);
 document.removeEventListener('scroll', this.onScroll, { capture: true }); window.removeEventListener('resize', this.onResize);
-}
-componentDidUpdate(_, prev) {
-if (!prev || prev.sel === this.state.sel || !this.rootEl || this.mq.matches) return;
-const ease = 'cubic-bezier(.2,.7,.2,1)';
-this.rootEl.querySelector('[data-cover]').animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 650, easing: ease });
-this.rootEl.querySelector('[data-story]').animate([{ opacity: 0, transform: 'translateX(24px)' }, { opacity: 1, transform: 'none' }], { duration: 500, easing: ease });
 }
 count(el) {
 const to = +el.getAttribute('data-count'), t0 = performance.now();
@@ -448,9 +490,17 @@ g.fillRect(x, y(Math.max(q[0], q[1])), 13, Math.max(2, Math.abs(y(q[0]) - y(q[1]
 }
 renderVals() {
 const s = this.state;
-const news = NEWS.map((n, i) => ({ ...n, on: i === s.sel, op: i === s.sel ? 1 : 0.6, bar: i === s.sel ? '#0a8fcd' : 'transparent', pick: () => this.setState({ sel: i }) }));
-const cur = { ...NEWS[s.sel], alt: 'Sampul postingan Instagram Bull & Bear: ' + NEWS[s.sel].title };
-return { root: this.root, chart: this.chart, news, cur, ticker: TICKER.concat(TICKER), guests: GUESTS, updated: LIVE.updated, more: LIVE.more, metricsNote: LIVE.metricsNote, total: TOTAL, totalText: nf(TOTAL), tiles: TILES, toggleRun: this.toggleRun, runState: s.run ? 'running' : 'paused', runLabel: s.run ? 'Pause headlines' : 'Play headlines', runIcon: s.run ? 'M3 2h4v12H3zM9 2h4v12H9z' : 'M3 1.5v13l11-6.5z', copy: this.copy, copyLabel: s.copied ? 'Email copied' : 'Copy email' };
+const N = NEWS.length, M = XPOSTS.length;
+const DECK = ['none', 'translateX(10%) scale(.9) rotate(2deg)', 'translateX(18%) scale(.8) rotate(4deg)'];
+const news = NEWS.map((n, i) => {
+const k = (i - s.sel + N) % N, out = k === N - 1, on = k === 0;
+return { ...n, s: String(k), on, tf: out ? 'translateX(-62%) rotate(-10deg)' : DECK[k] || 'translateX(20%) scale(.74) rotate(5deg)', co: k < 3 ? 1 : 0, cv: k < 3 ? 'visible' : 'hidden', fl: 'brightness(' + (on || out ? 1 : k === 1 ? 0.6 : 0.38) + ')', z: out ? N + 1 : N - k, alt: on ? 'Sampul postingan Instagram Bull & Bear: ' + n.title : '', op: on ? 1 : 0.6, bar: on ? 'var(--p, 100%)' : '0%', pick: () => { this.st = 0; if (this.feed) this.feed.style.setProperty('--p', '0%'); this.setState({ sel: i }); } };
+});
+const xposts = XPOSTS.map((x, i) => {
+const k = (i + s.xi) % M, on = k === 0, up = k === M - 1, y = up ? -288 : on ? 0 : 288 + (k - 1) * 192;
+return { ...x, s: String(k), url: 'https://x.com/bullandbear_id/status/' + x.id, tf: 'translateY(' + y + 'px)', h: on || up ? '276px' : '180px', bg: on || up ? '#0a8fcd' : '#0e1420', fg: on || up ? '#05070c' : '#dbe2ec', op: up || k > 2 ? 0 : 1, vis: up || k > 2 ? 'hidden' : 'visible', lines: on || up ? 8 : 4 };
+});
+return { root: this.root, chart: this.chart, news, xposts, togglePlay: this.togglePlay, playLabel: s.play ? 'Pause moving posts' : 'Play moving posts', playIcon: s.play ? 'M3 2h4v12H3zM9 2h4v12H9z' : 'M3 1.5v13l11-6.5z', ticker: TICKER.concat(TICKER), guests: GUESTS, updated: LIVE.updated, more: LIVE.more, metricsNote: LIVE.metricsNote, total: TOTAL, totalText: nf(TOTAL), tiles: TILES, toggleRun: this.toggleRun, runState: s.run ? 'running' : 'paused', runLabel: s.run ? 'Pause headlines' : 'Play headlines', runIcon: s.run ? 'M3 2h4v12H3zM9 2h4v12H9z' : 'M3 1.5v13l11-6.5z', copy: this.copy, copyLabel: s.copied ? 'Email copied' : 'Copy email' };
 }
 }
 /* DESIGN-SCRIPT END */
